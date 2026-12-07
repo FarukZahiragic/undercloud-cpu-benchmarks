@@ -43,7 +43,6 @@
       ]
     },
     "apertus-8b-nvfp4": {
-      "repo": "onprem-ai/Apertus-v1.5-8B-NVFP4",
       "rev": "ac39f47d3672b4e10be215dd47b7ace4f0c290db",
       "source_sha256": {
         "chat_template.jinja": "e1cb82485efb635c30d6d8d59ebb5220dad3cecbf4c526d5a53b063f39e3bd45",

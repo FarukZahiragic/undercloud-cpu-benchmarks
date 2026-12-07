@@ -9,7 +9,7 @@ These are Undercloud measurements from single-request inference on CPU. Time to 
 | Qwen4-35B-A3B UD-Q5_K_M | 512 | 128 | 5 | 11.49 s | 12.35 tokens/s |
 | Qwen4-35B-A3B UD-Q5_K_M | 2,048 | 128 | 5 | 44.84 s | 11.55 tokens/s |
 | Qwen4-35B-A3B UD-Q5_K_M | 8,192 | 128 | 5 | 184.65 s | 10.62 tokens/s |
-| OnPrem.ai Apertus 1.5 8B NVFP4 | 2,048 | 128 | 1 | 268.62 s | 4.26 tokens/s |
+| Apertus 1.5 8B NVFP4 | 2,048 | 128 | 1 | 268.62 s | 4.26 tokens/s |
 
 Five-run rows report independent medians for each metric. The individual observations include total response time and input processing rate. The Qwen 35B first-token times at 2,048 input tokens ranged from 44.12 to 45.04 seconds. The Apertus row reflects one observation. [Individual streaming runs](measurements.json)
 
@@ -35,7 +35,7 @@ Recompute the table entries from the included records with Python 3.11 or later.
 python3 benchmark.py verify
 ```
 
-To measure a machine locally, build the pinned llama.cpp revision for its CPU and stage the weights listed in the data file. The upstream links provide the source downloads. [Qwen 35B Q5 weights](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q5_K_M) · [Qwen 4B weights](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/e87f176479d0855a907a41277aca2f8ee7a09523) · [OnPrem.ai Apertus checkpoint](https://huggingface.co/onprem-ai/Apertus-v1.5-8B-NVFP4/tree/ac39f47d3672b4e10be215dd47b7ace4f0c290db)
+To measure a machine locally, build the pinned llama.cpp revision for its CPU and stage the weights listed in the data file. The upstream links provide the Qwen downloads. [Qwen 35B Q5 weights](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/85a51187d937d87d799be9a10fa30732ee31432c/UD-Q5_K_M) · [Qwen 4B weights](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/e87f176479d0855a907a41277aca2f8ee7a09523)
 
 Launch the pinned `llama-server` on loopback with the appropriate model file.
 
@@ -45,7 +45,7 @@ Launch the pinned `llama-server` on loopback with the appropriate model file.
   --spec-type none --jinja --no-warmup --no-webui --host 127.0.0.1 --port 8081
 ```
 
-For Qwen 35B, supply the first shard to `-m` and add `--ple /path/to/ram-resident-second-shard.gguf`. The 15.36 GB table needs a sufficiently large RAM filesystem. For Apertus, pass `--chat-template-file /path/to/chat_template.jinja` using the publisher's template. To prepare that GGUF, download the files listed under `source_sha256` in the data file, then run the following from this repository with the pinned converter and its dependencies installed.
+For Qwen 35B, supply the first shard to `-m` and add `--ple /path/to/ram-resident-second-shard.gguf`. The 15.36 GB table needs a sufficiently large RAM filesystem. For Apertus, pass `--chat-template-file /path/to/chat_template.jinja` using the publisher's template. To prepare that GGUF, use an input snapshot matching the files listed under `source_sha256` in the data file, then run the following from this repository with the pinned converter and its dependencies installed.
 
 ```sh
 python3 benchmark.py stage-apertus /path/to/publisher-snapshot /path/to/text-stage
