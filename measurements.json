@@ -1,0 +1,917 @@
+{
+  "hardware": {
+    "instance": "ml.r5d.4xlarge",
+    "cpu": "Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+    "vcpus": 16,
+    "visible_cores": 8,
+    "nominal_ram_gib": 128,
+    "gpu_layers": 0
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "build": 13004,
+    "revision": "a105b192467c08611c1a00aec4f322bb947275ee",
+    "context_tokens": 12288,
+    "simultaneous_requests": 1
+  },
+  "models": {
+    "qwen-4b-q4": {
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "rev": "e87f176479d0855a907a41277aca2f8ee7a09523",
+      "files": [
+        {
+          "path": "Qwen3.5-4B-Q4_K_M.gguf",
+          "bytes": 2740937888,
+          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+        }
+      ]
+    },
+    "qwen-35b-q5": {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "rev": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "files": [
+        {
+          "path": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+          "bytes": 27017822816,
+          "sha256": "413a0f1842e227860408ab126e40f484a9651b46710dc0d08f4383e8c5112d6e"
+        },
+        {
+          "path": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf",
+          "bytes": 15360344256,
+          "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e"
+        }
+      ]
+    },
+    "apertus-8b-nvfp4": {
+      "repo": "onprem-ai/Apertus-v1.5-8B-NVFP4",
+      "rev": "ac39f47d3672b4e10be215dd47b7ace4f0c290db",
+      "source_sha256": {
+        "chat_template.jinja": "e1cb82485efb635c30d6d8d59ebb5220dad3cecbf4c526d5a53b063f39e3bd45",
+        "config.json": "00405e801a93d66141bd4bea3be30c2ed4a8716c71905194299857ae52308aa0",
+        "generation_config.json": "9131f56adebe0d591ba8ddc2d18d18edaf762a1ebce6750b24319c86b1d7d6d5",
+        "model.safetensors.index.json": "2c686ba553fee28135ee4b9d65f1bf72bcccb487e8e88db067663e05307c65e5",
+        "model-apertus-model-00001-of-00004.safetensors": "c8e43fe4e2cba012dce61473709869cb18db34b171c5db0427755b0bf9ade331",
+        "model-apertus-model-00002-of-00004.safetensors": "f28492c3fc0a62d7340e6effe5c4e4687450df7c8e34b906866745933b193c25",
+        "model-apertus-model-00003-of-00004.safetensors": "82ed6def32682e0d611557a7ee58dfe3c533156809aed8330456d2bed3e4a33e",
+        "model-apertus-model-00004-of-00004.safetensors": "4100ceb45717feda3753f20fe61b64167c64471a576540b0f2b5969131a82fa0",
+        "special_tokens_map.json": "358c249e2fb29060c6b73157d428853b0c48710deffc8ee670ab1013880946c9",
+        "tokenizer.json": "1f2f6198ea5789e5a90ec7c5ec5cf0d5242cf5b8de007105537c91d777581582",
+        "tokenizer_config.json": "43cdc9d1f25c45ae88cd4ee6509ec63a8088a19af1dc7300d13b874a626de871"
+      },
+      "text_gguf_bytes": 7786983136,
+      "text_gguf_sha256": "657d40104c16ab4132d4bc6f6d188e8dea4011ede42a1269bce4b4e99c02c247"
+    }
+  },
+  "fixed_streaming": [
+    {
+      "model": "qwen-35b-q5",
+      "input_tokens": 512,
+      "output_tokens": 128,
+      "trials": [
+        {
+          "ttft_s": 11.493286459000046,
+          "latency_s": 21.84094942699994,
+          "prefill_tps": 44.5570554400292,
+          "generation_tps": 12.275634981384048
+        },
+        {
+          "ttft_s": 11.040238522000436,
+          "latency_s": 21.31878474699988,
+          "prefill_tps": 46.388955079726486,
+          "generation_tps": 12.357216979594538
+        },
+        {
+          "ttft_s": 11.647454920999735,
+          "latency_s": 22.02217361699968,
+          "prefill_tps": 43.97099288563076,
+          "generation_tps": 12.243830386892508
+        },
+        {
+          "ttft_s": 11.300930444000187,
+          "latency_s": 21.582893964000505,
+          "prefill_tps": 45.31754677709042,
+          "generation_tps": 12.354194964177212
+        },
+        {
+          "ttft_s": 11.64783078399978,
+          "latency_s": 21.891416448999735,
+          "prefill_tps": 43.96744348208413,
+          "generation_tps": 12.400334750454004
+        }
+      ]
+    },
+    {
+      "model": "qwen-35b-q5",
+      "input_tokens": 2048,
+      "output_tokens": 128,
+      "trials": [
+        {
+          "ttft_s": 44.22814407799979,
+          "latency_s": 55.25006445100007,
+          "prefill_tps": 46.309110736412315,
+          "generation_tps": 11.52400209174249
+        },
+        {
+          "ttft_s": 44.84077992499988,
+          "latency_s": 56.379015610999886,
+          "prefill_tps": 45.67633968726606,
+          "generation_tps": 11.007372165840016
+        },
+        {
+          "ttft_s": 44.12439748900033,
+          "latency_s": 55.03274505000081,
+          "prefill_tps": 46.418002315596496,
+          "generation_tps": 11.644761067841095
+        },
+        {
+          "ttft_s": 44.9114126860004,
+          "latency_s": 55.909082079000655,
+          "prefill_tps": 45.60486660932805,
+          "generation_tps": 11.550203779244866
+        },
+        {
+          "ttft_s": 45.03751298499992,
+          "latency_s": 55.95189157799996,
+          "prefill_tps": 45.476867030237344,
+          "generation_tps": 11.638126833405897
+        }
+      ]
+    },
+    {
+      "model": "qwen-35b-q5",
+      "input_tokens": 8192,
+      "output_tokens": 128,
+      "trials": [
+        {
+          "ttft_s": 186.04593956500003,
+          "latency_s": 198.011270772,
+          "prefill_tps": 44.033795378930535,
+          "generation_tps": 10.615999648919695
+        },
+        {
+          "ttft_s": 183.16405832100008,
+          "latency_s": 195.07574517299963,
+          "prefill_tps": 44.72661669056909,
+          "generation_tps": 10.663849842918133
+        },
+        {
+          "ttft_s": 184.52691627500008,
+          "latency_s": 196.6096865620002,
+          "prefill_tps": 44.39616193229092,
+          "generation_tps": 10.512545357080537
+        },
+        {
+          "ttft_s": 184.65102405400012,
+          "latency_s": 196.61254459999964,
+          "prefill_tps": 44.36634792579633,
+          "generation_tps": 10.618073901459928
+        },
+        {
+          "ttft_s": 185.16257907099953,
+          "latency_s": 197.04546458299956,
+          "prefill_tps": 44.24376015403612,
+          "generation_tps": 10.689744393902435
+        }
+      ]
+    },
+    {
+      "model": "apertus-8b-nvfp4",
+      "input_tokens": 2048,
+      "output_tokens": 128,
+      "trials": [
+        {
+          "ttft_s": 268.61636756400003,
+          "latency_s": 298.4577679180002,
+          "prefill_tps": 7.6298264235724,
+          "generation_tps": 4.25615654720205
+        }
+      ]
+    }
+  ],
+  "qwen_4b_backend_requests": {
+    "research": [
+      {
+        "prefill": {
+          "tokens": 1408,
+          "ms": 16701.12,
+          "tps": 84.31
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1856.33,
+          "tps": 16.7
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1261,
+          "ms": 15327.26,
+          "tps": 82.27
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1930.35,
+          "tps": 16.06
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1316,
+          "ms": 15483.12,
+          "tps": 85.0
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1935.73,
+          "tps": 16.01
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1402,
+          "ms": 17035.14,
+          "tps": 82.3
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1840.01,
+          "tps": 16.85
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1384,
+          "ms": 16745.15,
+          "tps": 82.65
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1918.84,
+          "tps": 16.16
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1412,
+          "ms": 16787.86,
+          "tps": 84.11
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1874.5,
+          "tps": 16.54
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1345,
+          "ms": 16413.59,
+          "tps": 81.94
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1828.56,
+          "tps": 16.95
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1361,
+          "ms": 16617.59,
+          "tps": 81.9
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1847.0,
+          "tps": 16.78
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1379,
+          "ms": 16384.08,
+          "tps": 84.17
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 2418.06,
+          "tps": 12.82
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1319,
+          "ms": 15530.29,
+          "tps": 84.93
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1891.67,
+          "tps": 16.39
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1413,
+          "ms": 17276.37,
+          "tps": 81.79
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1834.67,
+          "tps": 16.9
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1336,
+          "ms": 16036.32,
+          "tps": 83.31
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1879.08,
+          "tps": 16.5
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1288,
+          "ms": 15537.07,
+          "tps": 82.9
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1922.79,
+          "tps": 16.12
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1374,
+          "ms": 16709.3,
+          "tps": 82.23
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1844.74,
+          "tps": 16.8
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1293,
+          "ms": 15389.54,
+          "tps": 84.02
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1871.48,
+          "tps": 16.56
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1366,
+          "ms": 16497.96,
+          "tps": 82.8
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1966.65,
+          "tps": 15.76
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1401,
+          "ms": 17253.59,
+          "tps": 81.2
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1881.43,
+          "tps": 16.48
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1394,
+          "ms": 16576.54,
+          "tps": 84.09
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1867.07,
+          "tps": 16.6
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1447,
+          "ms": 17400.32,
+          "tps": 83.16
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1936.27,
+          "tps": 16.01
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1378,
+          "ms": 16893.25,
+          "tps": 81.57
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1842.23,
+          "tps": 16.83
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1354,
+          "ms": 16174.88,
+          "tps": 83.71
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1883.73,
+          "tps": 16.46
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1370,
+          "ms": 16633.45,
+          "tps": 82.36
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1832.86,
+          "tps": 16.91
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1363,
+          "ms": 16630.86,
+          "tps": 81.96
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1935.79,
+          "tps": 16.01
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1299,
+          "ms": 15348.14,
+          "tps": 84.64
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 2006.21,
+          "tps": 15.45
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1356,
+          "ms": 16444.64,
+          "tps": 82.46
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1874.54,
+          "tps": 16.54
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1395,
+          "ms": 16927.66,
+          "tps": 82.41
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1843.26,
+          "tps": 16.82
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1444,
+          "ms": 17025.74,
+          "tps": 84.81
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 2010.56,
+          "tps": 15.42
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1365,
+          "ms": 16624.26,
+          "tps": 82.11
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1865.48,
+          "tps": 16.62
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 762,
+          "ms": 9651.99,
+          "tps": 78.95
+        },
+        "generation": {
+          "tokens": 16,
+          "ms": 860.49,
+          "tps": 17.43
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 1309,
+          "ms": 15514.58,
+          "tps": 84.37
+        },
+        "generation": {
+          "tokens": 32,
+          "ms": 1847.31,
+          "tps": 16.78
+        }
+      }
+    ],
+    "anonymisation": [
+      {
+        "prefill": {
+          "tokens": 172,
+          "ms": 2473.83,
+          "tps": 69.53
+        },
+        "generation": {
+          "tokens": 153,
+          "ms": 9351.77,
+          "tps": 16.25
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 173,
+          "ms": 2493.07,
+          "tps": 69.39
+        },
+        "generation": {
+          "tokens": 119,
+          "ms": 6728.61,
+          "tps": 17.54
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 175,
+          "ms": 2539.12,
+          "tps": 68.92
+        },
+        "generation": {
+          "tokens": 82,
+          "ms": 4735.88,
+          "tps": 17.1
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 168,
+          "ms": 2395.26,
+          "tps": 70.14
+        },
+        "generation": {
+          "tokens": 207,
+          "ms": 12470.74,
+          "tps": 16.52
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 163,
+          "ms": 2339.26,
+          "tps": 69.68
+        },
+        "generation": {
+          "tokens": 147,
+          "ms": 8306.82,
+          "tps": 17.58
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 175,
+          "ms": 2499.74,
+          "tps": 70.01
+        },
+        "generation": {
+          "tokens": 205,
+          "ms": 12374.04,
+          "tps": 16.49
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 162,
+          "ms": 2361.57,
+          "tps": 68.6
+        },
+        "generation": {
+          "tokens": 106,
+          "ms": 5951.94,
+          "tps": 17.64
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 179,
+          "ms": 2556.7,
+          "tps": 70.01
+        },
+        "generation": {
+          "tokens": 162,
+          "ms": 9251.92,
+          "tps": 17.4
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 174,
+          "ms": 2621.3,
+          "tps": 66.38
+        },
+        "generation": {
+          "tokens": 136,
+          "ms": 8248.28,
+          "tps": 16.37
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 168,
+          "ms": 2441.72,
+          "tps": 68.8
+        },
+        "generation": {
+          "tokens": 113,
+          "ms": 6373.8,
+          "tps": 17.57
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 173,
+          "ms": 3186.76,
+          "tps": 54.29
+        },
+        "generation": {
+          "tokens": 119,
+          "ms": 6939.07,
+          "tps": 17.01
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 162,
+          "ms": 2713.8,
+          "tps": 59.69
+        },
+        "generation": {
+          "tokens": 138,
+          "ms": 8015.39,
+          "tps": 17.09
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 177,
+          "ms": 2550.26,
+          "tps": 69.4
+        },
+        "generation": {
+          "tokens": 82,
+          "ms": 4580.42,
+          "tps": 17.68
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 166,
+          "ms": 2419.99,
+          "tps": 68.6
+        },
+        "generation": {
+          "tokens": 192,
+          "ms": 11630.09,
+          "tps": 16.42
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 170,
+          "ms": 2468.76,
+          "tps": 68.86
+        },
+        "generation": {
+          "tokens": 149,
+          "ms": 8418.85,
+          "tps": 17.58
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 168,
+          "ms": 2423.78,
+          "tps": 69.31
+        },
+        "generation": {
+          "tokens": 110,
+          "ms": 6943.06,
+          "tps": 15.7
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 164,
+          "ms": 2360.76,
+          "tps": 69.47
+        },
+        "generation": {
+          "tokens": 94,
+          "ms": 5948.15,
+          "tps": 15.64
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 162,
+          "ms": 2354.26,
+          "tps": 68.81
+        },
+        "generation": {
+          "tokens": 147,
+          "ms": 8311.76,
+          "tps": 17.57
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 175,
+          "ms": 2526.79,
+          "tps": 69.26
+        },
+        "generation": {
+          "tokens": 157,
+          "ms": 9015.1,
+          "tps": 17.3
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 171,
+          "ms": 2892.18,
+          "tps": 59.13
+        },
+        "generation": {
+          "tokens": 157,
+          "ms": 8932.14,
+          "tps": 17.47
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 161,
+          "ms": 2338.34,
+          "tps": 68.85
+        },
+        "generation": {
+          "tokens": 256,
+          "ms": 14888.91,
+          "tps": 17.13
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 172,
+          "ms": 2837.19,
+          "tps": 60.62
+        },
+        "generation": {
+          "tokens": 153,
+          "ms": 8672.73,
+          "tps": 17.53
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 168,
+          "ms": 2390.5,
+          "tps": 70.28
+        },
+        "generation": {
+          "tokens": 119,
+          "ms": 6855.48,
+          "tps": 17.21
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 167,
+          "ms": 2396.44,
+          "tps": 69.69
+        },
+        "generation": {
+          "tokens": 125,
+          "ms": 7696.24,
+          "tps": 16.11
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 171,
+          "ms": 2507.14,
+          "tps": 68.21
+        },
+        "generation": {
+          "tokens": 215,
+          "ms": 12220.56,
+          "tps": 17.51
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 166,
+          "ms": 2408.17,
+          "tps": 68.93
+        },
+        "generation": {
+          "tokens": 106,
+          "ms": 6055.27,
+          "tps": 17.34
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 165,
+          "ms": 2759.62,
+          "tps": 59.79
+        },
+        "generation": {
+          "tokens": 108,
+          "ms": 6225.47,
+          "tps": 17.19
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 164,
+          "ms": 2348.62,
+          "tps": 69.83
+        },
+        "generation": {
+          "tokens": 100,
+          "ms": 5656.2,
+          "tps": 17.5
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 169,
+          "ms": 2421.97,
+          "tps": 69.78
+        },
+        "generation": {
+          "tokens": 148,
+          "ms": 8524.09,
+          "tps": 17.25
+        }
+      },
+      {
+        "prefill": {
+          "tokens": 168,
+          "ms": 2822.15,
+          "tps": 59.53
+        },
+        "generation": {
+          "tokens": 114,
+          "ms": 6445.52,
+          "tps": 17.53
+        }
+      }
+    ]
+  }
+}

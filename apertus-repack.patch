@@ -1,0 +1,37 @@
+diff --git a/conversion/apertus.py b/conversion/apertus.py
+--- a/conversion/apertus.py
++++ b/conversion/apertus.py
+@@ -55,2 +55,10 @@ class Apertus1p5Model(ApertusModel):
++    def _transform_fp8_scale(self, name, scale):
++        # Apertus attention weights retain their original output-channel order.
++        if name.endswith((".self_attn.q_proj.weight", ".self_attn.k_proj.weight",
++                          ".self_attn.v_proj.weight", ".self_attn.o_proj.weight")):
++            if len(self._map_fp8_weight_names(name)) == 1:
++                return (scale,)
++        return super()._transform_fp8_scale(name, scale)
++
+     def set_vocab(self):
+         super().set_vocab()
+diff --git a/conversion/base.py b/conversion/base.py
+--- a/conversion/base.py
++++ b/conversion/base.py
+@@ -1645,0 +1646,7 @@
++            # Apertus keeps these tables in the checkpoint's BF16 layout.
++            preserve_bf16 = (
++                old_dtype == torch.bfloat16
++                and self.ftype == gguf.LlamaFileType.MOSTLY_BF16
++                and self.model_arch == gguf.MODEL_ARCH.APERTUS
++                and name in ("model.embed_tokens.weight", "lm_head.weight")
++            )
+@@ -1647 +1654 @@
+-            if data_torch.dtype not in (torch.float16, torch.float32) and name not in self._fp8_e4m3_preserved:
++            if not preserve_bf16 and data_torch.dtype not in (torch.float16, torch.float32) and name not in self._fp8_e4m3_preserved:
+@@ -1705 +1712,3 @@
+-                if data_torch.dtype == torch.float8_e4m3fn:
++                if preserve_bf16 and data_qtype == gguf.GGMLQuantizationType.BF16:
++                    data = data_torch.view(torch.uint8).numpy()
++                elif data_torch.dtype == torch.float8_e4m3fn:
+@@ -1714 +1723,2 @@
+-                if not (data_qtype == gguf.GGMLQuantizationType.F8_E4M3 and data.dtype == np.uint8):
++                if not (data.dtype == np.uint8 and data_qtype in
++                        (gguf.GGMLQuantizationType.F8_E4M3, gguf.GGMLQuantizationType.BF16)):
